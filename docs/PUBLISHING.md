@@ -2,6 +2,15 @@
 
 目标：用户执行 `dsh plugin --profile web add dsh-phone-link` 即可按名称安装，同时被插件市场收录。
 
+## 当前发布状态（2026-12-04）
+
+- npm：`dsh-phone-link@0.1.0` 已发布，latest 指向 0.1.0，公开安装验证通过。
+- GitHub 仓库：`https://github.com/mostcat1992-code/dsh-phone-link`（公开，分支 main，已设 dsh-plugin 等 topics）。
+- dsh-plugin.org 收录 Issue：`https://github.com/dshplugin/dsh-plugin-hub/issues/1017`（待审核刷新）。
+- awesome-dsh-plugins Curated PR：`https://github.com/cccakeee/awesome-dsh-plugins/pull/88`（合并后自动进入 deepseekharnessplugins.com 的 Curated 分类）。
+- deepseekharnessplugins.com：已通过 `dsh-plugin` topic 进入自动收录路径（每日刷新，约 1–2 天出现）。
+- 注意：npm 账户启用了 2FA，发布用 Granular Access Token（Bypass 2FA），该令牌 2027-01 失效；长期维护请改 GitHub Trusted Publishing。
+
 ## 1. 先锁定名称
 
 npm 上的 `dsh-phone-link` 目前未被占用。尽快发布 `0.1.0` 占住名字：
