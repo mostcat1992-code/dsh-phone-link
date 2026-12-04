@@ -2,5 +2,5 @@ url: https://github.com/mostcat1992-code/dsh-phone-link
 name: mostcat1992-code/dsh-phone-link
 category: remote
 description:
-  en: "Remote Assistant — bridge a phone app to local DeepSeek Harness sessions through your own relay, with session list, history, prompts and tool approvals."
-  zh: "远程助手 — 通过自建中继把手机 App 接到本机 DeepSeek Harness 会话，支持会话列表、历史、发消息与工具审批。"
+  en: "Phone Link lets you view and manage your DeepSeek Harness chats from your phone. Download the app: https://www.xiangjianli.top"
+  zh: "远程助手让你在手机上查看和管理电脑上的 DeepSeek Harness 会话。App 下载：https://www.xiangjianli.top"

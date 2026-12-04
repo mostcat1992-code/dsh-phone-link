@@ -5,11 +5,15 @@
 
 **中文显示名：远程助手** · 包名：`dsh-phone-link`
 
+> **官网 / App 下载：https://www.xiangjianli.top**（后续 App 将在此页面提供下载）
+
+远程助手用于把手机 App 和电脑上的 DeepSeek Harness 连接起来。绑定后，你可以在手机上查看电脑上的会话列表和聊天记录，并继续发送消息，就像在电脑前一样使用。
+
+安装后，DSH 左侧栏会出现「远程助手」入口。点击打开连接页，页面会显示一个 **2 分钟有效的 6 位连接码和二维码**；在手机 App 输入连接码或扫码发起连接，**电脑上确认后**即可完成绑定。
+
 本项目授权 [DSH Plugin](https://dsh-plugin.org/) 收录本仓库，并在该站展示插件信息。
 
 > 其他收录渠道详见 [docs/PUBLISHING.md](./docs/PUBLISHING.md)。
-
-把手机 App 安全地接到本机正在运行的 DeepSeek Harness（DSH）会话：手机看会话、发消息、处理工具审批；插件只做进程内桥接，不新增端口、不启动子进程、不需要 Tailscale 或额外运行时。
 
 > 这是第三方社区插件，不是 DeepSeek 官方产品。DSH 仍处于 developer preview，内部 API 可能变化。
 
@@ -25,11 +29,11 @@ dsh plugin --profile web add dsh-phone-link
 dsh plugin --profile desktop add dsh-phone-link
 ```
 
-安装后**重启 DSH / 对应 profile** 才会加载 bundle。
+安装后**重启 DSH / 对应 profile** 才会加载 bundle。重启后左侧栏底部出现「远程助手」图标（与「设置」同一行），点击打开连接页。
 
-### 在 DSH 里显示中文名「远程助手」
+### 中文名与目录源
 
-DSH 原生插件列表只显示英文模块名，没有官方的本地化显示名字段。中文名由社区插件提供，本包已备好目录源文件：
+`displayName` 已写入包元数据；对于只在原生列表显示英文模块名的 DSH 版本，本包也备好了目录源文件：
 
 - 安装 [dsh-plugin-manager](https://github.com/2768651338/dsh-plugin-manager) 后，把本仓库的 `catalog.json` 注册到 `~/.dsh/plugin-manager/catalog-sources.json`：
 
@@ -55,32 +59,37 @@ dsh plugin --profile web remove dsh-phone-link
 
 ## 配置
 
-在插件配置里至少设置 `serverUrl` 为你自己的后端地址，默认是占位符 `https://api.example.com`，未修改时配对页会拒绝工作。
+默认已指向公开可用的后端，安装后无需配置即可连接。换成你自己的后端时修改 `serverUrl` 即可。
 
 | 配置项 | 默认值 | 说明 |
 |---|---|---|
-| `serverUrl` | `https://api.example.com` | 你的后端 HTTPS 地址 |
+| `serverUrl` | `https://harness.xiangjianli.top` | 你的后端 HTTPS 地址 |
 | `relayPath` | `/ws/v1/connect` | 中继 WebSocket 路径 |
-| `pairPath` | `/phone-link/pair` | 本机配对页路径（挂在 DSH 自带 Web 服务上） |
-| `deviceName` | `DSH desktop` | 配对页显示的电脑名称 |
+| `pairPath` | `/phone-link/pair` | 旧版 8 位码配对页路径（保留兼容） |
+| `deviceName` | `DSH desktop` | 连接页显示的电脑名称 |
 | `heartbeatMs` | `30000` | 心跳间隔 |
 | `reconnectMinMs` / `reconnectMaxMs` | `1000` / `30000` | 断线退避区间 |
 | `approvalTimeoutMs` | `60000` | 等待手机审批的超时，超时默认拒绝 |
 | `autoConnect` | `true` | 有凭证时自动连接中继 |
 
-## 使用
+## 使用（新版连接流程）
 
-1. 在 DSH 插件配置中填好 `serverUrl`。
-2. 重启 DSH，浏览器打开 `http://127.0.0.1:<DSH端口>/phone-link/pair`。
-3. 用手机 App 扫描页面上的二维码，确认服务器域名和本机公钥指纹。
-4. 手机显示 8 位验证码后，**在电脑这个页面上**输入并确认。
-5. 配对完成后插件自动连接中继，手机即可看到会话并发消息。
+1. 重启 DSH，点击左侧栏底部的「远程助手」入口，打开连接页（也可直接访问 `http://127.0.0.1:<DSH端口>/phone-link/connect`）。
+2. 连接页显示 **6 位连接码 + 二维码**，有效期 2 分钟，仅本次有效。
+3. 手机 App 输入这 6 位码，或扫描二维码，发起连接请求。
+4. **电脑连接页弹出确认框**，显示设备名称与指纹；核对后点「同意连接」。
+5. 绑定完成，插件自动保持与服务器的长连接；手机即可查看会话列表、点开会话看历史、发消息。
 
-## 它做了什么
+旧版 8 位验证码流程（`/phone-link/pair`）保留兼容，但推荐使用上面的新流程。
 
-- 出站 WSS 连接你的中继，转发端到端加密的业务帧；电脑不需要公网 IP 或端口映射。
-- 通过 DSH 官方扩展点 `agents` / `sessions` / `sessionPersistence` / `tools/pre-execute` 读写会话、投递消息、转发工具审批。
-- 会话内容不经过你的后端落库；后端只做账号、配额计量和密文路由。
+## 功能
+
+- 在手机上查看电脑 DSH 的会话列表和聊天记录。
+- 在手机上继续发送消息，并查看/处理工具审批。
+- 通过 6 位连接码或二维码发起连接，电脑确认后才绑定，连接码 2 分钟有效。
+- 电脑不需要公网 IP 或端口映射，也不需要额外安装环境。
+
+App 下载与更多说明请访问：**https://www.xiangjianli.top**
 
 ## 权限与风险
 

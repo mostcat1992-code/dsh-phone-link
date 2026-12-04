@@ -1,7 +1,7 @@
 - id: phone-link
   name: dsh-phone-link
   config:
-    serverUrl: https://api.example.com
+    serverUrl: https://harness.xiangjianli.top
     relayPath: /ws/v1/connect
     pairPath: /phone-link/pair
     heartbeatMs: 30000

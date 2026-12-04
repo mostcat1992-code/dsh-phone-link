@@ -1,17 +1,19 @@
 {
   "name": "dsh-phone-link",
-  "version": "0.1.0",
+  "version": "0.1.2",
   "displayName": "远程助手",
-  "description": "远程助手 — Link a phone app to a local DeepSeek Harness session through your own relay and backend. · 把手机 App 经自建中继接到本机 DSH 会话。",
+  "description": "远程助手：在手机上查看和管理电脑上的 DeepSeek Harness 会话。App 下载：https://www.xiangjianli.top",
   "type": "module",
   "main": "./lib/index.js",
   "exports": {
     ".": "./lib/index.js",
+    "./client": "./client.js",
     "./package.json": "./package.json",
     "./cordis.patch.yml": "./cordis.patch.yml"
   },
   "files": [
     "lib",
+    "client.js",
     "cordis.patch.yml",
     "README.md",
     "CHANGELOG.md",
@@ -26,6 +28,13 @@
     },
     "bundle": {
       "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "inject": [
+        "@deepseek-ai/dsh-client-runtime",
+        "@deepseek-ai/dsh-client-ui-slots"
+      ],
+      "platform": "web"
     }
   },
   "keywords": [
@@ -46,7 +55,7 @@
   },
   "scripts": {
     "test": "node --test test/*.test.js",
-    "verify": "node --check lib/index.js && node --check lib/crypto.js && node --check lib/transport.js && node --check lib/bridge.js && node --check lib/pairing.js && node --test test/*.test.js",
+    "verify": "node --check lib/index.js && node --check lib/crypto.js && node --check lib/transport.js && node --check lib/bridge.js && node --check lib/pairing.js && node --check client.js && node --test test/*.test.js",
     "pack:check": "npm pack --dry-run"
   },
   "dependencies": {
@@ -60,7 +69,7 @@
     "type": "git",
     "url": "git+https://github.com/mostcat1992-code/dsh-phone-link.git"
   },
-  "homepage": "https://github.com/mostcat1992-code/dsh-phone-link#readme",
+  "homepage": "https://www.xiangjianli.top",
   "bugs": {
     "url": "https://github.com/mostcat1992-code/dsh-phone-link/issues"
   }

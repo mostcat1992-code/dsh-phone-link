@@ -10,8 +10,8 @@
         "en": "Phone Link"
       },
       "description": {
-        "zh": "把手机 App 经自建中继连接到本机 DSH 会话，支持会话列表、历史、发消息与工具审批。",
-        "en": "Bridge a phone app to local DSH sessions through your own relay: session list, history, prompts and tool approvals."
+        "zh": "在手机上查看和管理电脑上的 DeepSeek Harness 会话。App 下载：https://www.xiangjianli.top",
+        "en": "View and manage your DeepSeek Harness chats from your phone. Download the app: https://www.xiangjianli.top"
       },
       "category": "other"
     }
