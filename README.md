@@ -5,7 +5,7 @@
 
 **中文显示名：远程助手** · 包名：`dsh-phone-link`
 
-> **官网 / App 下载：https://www.xiangjianli.top**（后续 App 将在此页面提供下载）
+> **官网 / App 下载：https://ds.xiangjianli.top**（后续 App 将在此页面提供下载）
 
 远程助手用于把手机 App 和电脑上的 DeepSeek Harness 连接起来。绑定后，你可以在手机上查看电脑上的会话列表和聊天记录，并继续发送消息，就像在电脑前一样使用。
 
@@ -89,7 +89,7 @@ dsh plugin --profile web remove dsh-phone-link
 - 通过 6 位连接码或二维码发起连接，电脑确认后才绑定，连接码 2 分钟有效。
 - 电脑不需要公网 IP 或端口映射，也不需要额外安装环境。
 
-App 下载与更多说明请访问：**https://www.xiangjianli.top**
+App 下载与更多说明请访问：**https://ds.xiangjianli.top**
 
 ## 权限与风险
 

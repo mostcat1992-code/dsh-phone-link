@@ -2,7 +2,7 @@
   "name": "dsh-phone-link",
   "version": "0.2.1",
   "displayName": "远程助手",
-  "description": "远程助手：在手机上查看和管理电脑上的 DeepSeek Harness 会话。App 下载：https://www.xiangjianli.top",
+  "description": "远程助手：在手机上查看和管理电脑上的 DeepSeek Harness 会话。App 下载：https://ds.xiangjianli.top",
   "type": "module",
   "main": "./lib/index.js",
   "exports": {
@@ -69,7 +69,7 @@
     "type": "git",
     "url": "git+https://github.com/mostcat1992-code/dsh-phone-link.git"
   },
-  "homepage": "https://www.xiangjianli.top",
+  "homepage": "https://ds.xiangjianli.top",
   "bugs": {
     "url": "https://github.com/mostcat1992-code/dsh-phone-link/issues"
   }

@@ -3,7 +3,7 @@
 ## 0.2.1
 
 - 插件对外描述改为面向普通用户的简洁介绍，不再在简介中堆砌技术细节。
-- 插件主页与 README 增加官网入口：https://www.xiangjianli.top（后续提供 App 下载）。
+- 插件主页与 README 增加官网入口：https://ds.xiangjianli.top（后续提供 App 下载）。
 - 同步更新 npm 描述、插件市场目录条目与中文收录条目。
 
 ## 0.1.1
