@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.2
+## 0.2.1
 
 - 插件对外描述改为面向普通用户的简洁介绍，不再在简介中堆砌技术细节。
 - 插件主页与 README 增加官网入口：https://www.xiangjianli.top（后续提供 App 下载）。
