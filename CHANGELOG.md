@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.2
+
+- 修复 `cordis.patch.yml`：按 DSH 官方 bundle 格式补上 `- insert:` 外层，插件行现在会真正插入并加载。
+- 修复浏览器半区：client 模块 id 改为包名 `dsh-phone-link`，补上 `dsh.client.immediately: true`，入口会在启动时注册。
+- `dsh.client.inject` 改为实际的侧边栏宿主包 `@deepseek-ai/dsh-client-ui-sidebar`，去掉不存在的运行时包名。
+- Host 半区声明 `webServer` 注入，确保本机连接页路由可用。
+
 ## 0.2.1
 
 - 插件对外描述改为面向普通用户的简洁介绍，不再在简介中堆砌技术细节。

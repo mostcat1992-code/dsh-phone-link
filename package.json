@@ -1,6 +1,6 @@
 {
   "name": "dsh-phone-link",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "displayName": "远程助手",
   "description": "远程助手：在手机上查看和管理电脑上的 DeepSeek Harness 会话。App 下载：https://ds.xiangjianli.top",
   "type": "module",
@@ -30,11 +30,11 @@
       "patch": "./cordis.patch.yml"
     },
     "client": {
+      "platform": "web",
+      "immediately": true,
       "inject": [
-        "@deepseek-ai/dsh-client-runtime",
-        "@deepseek-ai/dsh-client-ui-slots"
-      ],
-      "platform": "web"
+        "@deepseek-ai/dsh-client-ui-sidebar"
+      ]
     }
   },
   "keywords": [

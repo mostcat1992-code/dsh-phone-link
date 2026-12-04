@@ -31,6 +31,8 @@ dsh plugin --profile desktop add dsh-phone-link
 
 安装后**重启 DSH / 对应 profile** 才会加载 bundle。重启后左侧栏底部出现「远程助手」图标（与「设置」同一行），点击打开连接页。
 
+> 如果你装的是 `0.2.1` 或更早版本，可能只看到插件已安装但没有左侧入口；请升级到 `0.2.2` 后重启 DSH。早期版本的 bundle patch 与 client 模块 id 不符合 DSH 规范，已在该版本修复。
+
 ### 中文名与目录源
 
 `displayName` 已写入包元数据；对于只在原生列表显示英文模块名的 DSH 版本，本包也备好了目录源文件：
