@@ -5,7 +5,9 @@
 
 **中文显示名：远程助手** · 包名：`dsh-phone-link`
 
-> 收录说明：可按 [docs/PUBLISHING.md](./docs/PUBLISHING.md) 提交到 DSH Plugin Hub（https://dsh-plugin.org/）与 awesome-dsh-plugin 目录；提交动作由维护者完成。
+本项目授权 [DSH Plugin](https://dsh-plugin.org/) 收录本仓库，并在该站展示插件信息。
+
+> 其他收录渠道详见 [docs/PUBLISHING.md](./docs/PUBLISHING.md)。
 
 把手机 App 安全地接到本机正在运行的 DeepSeek Harness（DSH）会话：手机看会话、发消息、处理工具审批；插件只做进程内桥接，不新增端口、不启动子进程、不需要 Tailscale 或额外运行时。
 
