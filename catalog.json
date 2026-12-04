@@ -1,0 +1,19 @@
+{
+  "format": "dsh-plugin-manager-catalog-source",
+  "version": 1,
+  "entries": [
+    {
+      "key": "dsh-phone-link",
+      "aliases": ["phone-link", "远程助手"],
+      "name": {
+        "zh": "远程助手",
+        "en": "Phone Link"
+      },
+      "description": {
+        "zh": "把手机 App 经自建中继连接到本机 DSH 会话，支持会话列表、历史、发消息与工具审批。",
+        "en": "Bridge a phone app to local DSH sessions through your own relay: session list, history, prompts and tool approvals."
+      },
+      "category": "other"
+    }
+  ]
+}

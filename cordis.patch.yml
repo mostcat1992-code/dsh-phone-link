@@ -1,0 +1,11 @@
+- id: phone-link
+  name: dsh-phone-link
+  config:
+    serverUrl: https://api.example.com
+    relayPath: /ws/v1/connect
+    pairPath: /phone-link/pair
+    heartbeatMs: 30000
+    reconnectMinMs: 1000
+    reconnectMaxMs: 30000
+    approvalTimeoutMs: 60000
+    autoConnect: true
